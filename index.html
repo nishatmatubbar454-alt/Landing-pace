@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earn Money Online</title>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background: radial-gradient(circle, #4b0082, #000); color: #fff; font-family: 'Arial', sans-serif; text-align: center; }
+        .container { max-width: 500px; margin: 20px auto; padding: 15px; }
+        .video-box { border: 3px solid #bc13fe; border-radius: 15px; overflow: hidden; box-shadow: 0 0 15px #bc13fe; margin-bottom: 20px; background: #000; }
+        .btn { display: flex; align-items: center; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.4); border-radius: 12px; padding: 12px; margin: 10px 0; text-decoration: none; color: white; font-size: 18px; transition: 0.3s; }
+        .btn:hover { background: rgba(255,255,255,0.2); }
+        .btn img { width: 35px; height: 35px; border-radius: 50%; margin-right: 15px; }
+        .footer-text { font-size: 16px; margin-top: 20px; line-height: 1.5; color: #ddd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="video-box">
+            <video id="mainVid" width="100%" autoplay muted loop playsinline controls>
+                <source id="vidSrc" src="" type="video/mp4">
+            </video>
+        </div>
+        <h3 id="topTitle">লোড হচ্ছে...</h3>
+        <a id="btn1" href="#" class="btn"><img id="icon1" src=""> <span id="txt1">বাটন ১</span></a>
+        <a id="btn2" href="#" class="btn"><img id="icon2" src=""> <span id="txt2">বাটন ২</span></a>
+        <p id="footerDesc" class="footer-text"></p>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6EtTbBYByOn2sCI1JeU2uTSfgFX9-vWU",
+            authDomain: "nishat-dafea.firebaseapp.com",
+            databaseURL: "https://nishat-dafea-default-rtdb.firebaseio.com",
+            projectId: "nishat-dafea",
+            storageBucket: "nishat-dafea.firebasestorage.app",
+            messagingSenderId: "1037624361503",
+            appId: "1:1037624361503:web:992bdc6bf1647202298b2a"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        db.ref('settings').on('value', (snap) => {
+            const data = snap.val();
+            if(data) {
+                document.getElementById('topTitle').innerText = data.title;
+                document.getElementById('txt1').innerText = data.btn1Text;
+                document.getElementById('btn1').href = data.btn1Url;
+                document.getElementById('icon1').src = data.btn1Icon;
+                document.getElementById('txt2').innerText = data.btn2Text;
+                document.getElementById('btn2').href = data.btn2Url;
+                document.getElementById('icon2').src = data.btn2Icon;
+                document.getElementById('footerDesc').innerText = data.footer;
+                
+                let v = document.getElementById('mainVid');
+                if(document.getElementById('vidSrc').src !== data.videoUrl){
+                    document.getElementById('vidSrc').src = data.videoUrl;
+                    v.load();
+                    v.play();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
